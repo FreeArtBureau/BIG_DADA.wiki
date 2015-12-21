@@ -4,7 +4,7 @@ RSS (Rich Site Summary) is a web data format that contains textual summarised in
 
 In the first sketch, A_RSS_Reader_01, we use Processing's XML class to load a web address (an RSS feed) and then parse the retrieved data using the classes various methods. Here's a snippet example of XML from this first sketch. We are looking to retrieve a list of all news headlines. 
 
-`
+```xml
 <channel>
 ...
  <item>
@@ -16,7 +16,7 @@ In the first sketch, A_RSS_Reader_01, we use Processing's XML class to load a we
  </item>
 ...
 </channel>
-`
+```
 First, to get to the content we wish to access, we use the following command in Processing, XML[] title = rss.getChildren("channel/item/title"); which enables us to navigate to the content found in between the <title> tags. XML is structured in a tree data structure with tags denoting various content and within each there can be child elements. We therefore have 'parent' tags and 'children' tags. The function .getChildren enables us to grab and store all content found within the title tag, placing this neatly in an XML array object (named title). 
 
 From here it is just a matter of using a FOR loop to iterate through the stored data, retrieve it and do what we wish. In this example, we display the news headline in the graphics window. 
